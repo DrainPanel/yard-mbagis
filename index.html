@@ -9,119 +9,121 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
         body {
-            background: radial-gradient(circle at top, #172033 0%, #0b0f17 60%);
-            color: #eef2f7;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 24px 16px;
+            color: #eef2f8;
+            background:
+                radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.16), transparent 42%),
+                radial-gradient(circle at 82% 85%, rgba(99, 102, 241, 0.16), transparent 45%),
+                #0b1019;
         }
-        .wrap {
+        .card {
             width: 100%;
-            max-width: 500px;
-            background: #121824;
-            border: 1px solid #243044;
-            border-radius: 18px;
-            padding: 28px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            max-width: 540px;
+            background: rgba(18, 25, 39, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 24px;
+            padding: 34px 30px;
+            box-shadow:
+                0 28px 70px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(14px);
         }
-        .top {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 8px;
+        .header {
+            margin-bottom: 24px;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #7dd3fc;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 5px 11px;
+            border-radius: 999px;
+            margin-bottom: 12px;
         }
         h1 {
-            font-size: 22px;
-            font-weight: 650;
-            letter-spacing: -0.2px;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 6px;
         }
-        .hint {
-            font-size: 12px;
-            color: #7c899e;
-        }
-        .sub {
+        .subtitle {
             font-size: 14px;
-            color: #93a1b5;
-            margin-bottom: 18px;
+            color: #9aa8bd;
+            line-height: 1.5;
         }
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 14px;
+        .field {
+            margin-bottom: 16px;
         }
-        .tag {
-            background: #0d131d;
-            border: 1px solid #243044;
-            color: #a9b6c9;
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.15s ease;
+        input, textarea {
+            width: 100%;
+            background: rgba(9, 14, 23, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 15px;
+            padding: 14px 16px;
+            color: #f1f5f9;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
-        .tag.active {
-            background: rgba(91, 141, 239, 0.18);
-            border-color: #5b8def;
-            color: #ffffff;
+        input:focus, textarea:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.14);
         }
         textarea {
-            width: 100%;
-            min-height: 165px;
+            min-height: 195px;
             resize: vertical;
-            background: #0b0f17;
-            border: 1px solid #263247;
-            border-radius: 14px;
-            padding: 14px 16px;
-            color: #eef2f7;
-            font-size: 15px;
-            line-height: 1.55;
-            outline: none;
-            transition: border-color 0.15s ease;
+            line-height: 1.6;
         }
-        textarea:focus {
-            border-color: #5b8def;
-        }
-        .footer {
-            margin-top: 12px;
+        .meta {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-        }
-        .count {
+            margin-top: 6px;
+            margin-bottom: 20px;
             font-size: 12px;
-            color: #7c899e;
+            color: #7d8b9f;
         }
-        button[type="submit"] {
-            padding: 12px 24px;
+        button {
+            width: 100%;
+            height: 52px;
             border: none;
-            border-radius: 12px;
-            background: #5b8def;
-            color: #fff;
-            font-size: 15px;
-            font-weight: 600;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 650;
             cursor: pointer;
-            transition: background 0.15s ease;
+            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.32);
+            transition: transform 0.14s ease, filter 0.2s ease;
         }
-        button[type="submit"]:hover {
-            background: #4b7de0;
+        button:hover {
+            filter: brightness(1.06);
         }
-        button[type="submit"]:disabled {
+        button:active {
+            transform: scale(0.99);
+        }
+        button:disabled {
             opacity: 0.55;
             cursor: not-allowed;
+            box-shadow: none;
         }
         #msg {
-            margin-top: 14px;
-            font-size: 13px;
-            line-height: 1.45;
-            min-height: 20px;
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 21px;
             word-break: break-word;
         }
         .ok { color: #4ade80; }
@@ -129,27 +131,28 @@
     </style>
 </head>
 <body>
-    <main class="wrap">
-        <div class="top">
-            <h1>Not bırak</h1>
-            <span class="hint">Anonim</span>
-        </div>
-        <p class="sub">Kısa ya da uzun bir not yaz, doğrudan bana düşsün.</p>
-
-        <div class="tags" id="tags">
-            <button type="button" class="tag active" data-tag="Genel">Genel</button>
-            <button type="button" class="tag" data-tag="Fikir">Fikir</button>
-            <button type="button" class="tag" data-tag="Soru">Soru</button>
-            <button type="button" class="tag" data-tag="Acil">Acil</button>
+    <main class="card">
+        <div class="header">
+            <div class="badge">✉️ Hızlı Not</div>
+            <h1>Bana Not Bırak</h1>
+            <p class="subtitle">Adını yazmak zorunda değilsin; notun doğrudan iletilir.</p>
         </div>
 
         <form id="form">
-            <textarea id="note" placeholder="Aklındakini buraya yaz..." maxlength="3000" required></textarea>
-
-            <div class="footer">
-                <span class="count" id="count">0 / 3000</span>
-                <button type="submit" id="btn">Gönder</button>
+            <div class="field">
+                <input type="text" id="sender" placeholder="Adın veya takma adın (isteğe bağlı)" maxlength="60">
             </div>
+
+            <div class="field">
+                <textarea id="note" placeholder="Notunu buraya yaz..." maxlength="3000" required></textarea>
+            </div>
+
+            <div class="meta">
+                <span>Satır satır yazabilirsin</span>
+                <span id="count">0 / 3000</span>
+            </div>
+
+            <button type="submit" id="btn">Gönder</button>
         </form>
 
         <div id="msg"></div>
@@ -159,21 +162,57 @@
         const BOT_TOKEN = "9125480247:AAHziChP8F4-NXN3_7MqD2fk4fHtV1CeyG8".trim();
         const CHAT_ID = "8765957766".trim();
 
-        let selectedTag = "Genel";
-        const tagsEl = document.getElementById("tags");
+        function toSafeText(text) {
+            return typeof text.toWellFormed === "function" ? text.toWellFormed() : text;
+        }
+
+        function mapChar(ch) {
+            const code = ch.codePointAt(0);
+            if (code === undefined) return "";
+            if (code >= 65 && code <= 90) return String.fromCodePoint(0x1D5D4 + (code - 65));
+            if (code >= 97 && code <= 122) return String.fromCodePoint(0x1D5EE + (code - 97));
+            if (code >= 48 && code <= 57) return String.fromCodePoint(0x1D7EC + (code - 48));
+            return ch;
+        }
+
+        function fancyText(text) {
+            return Array.from(toSafeText(text)).map(mapChar).join("");
+        }
+
+        function buildMessage(sender, note) {
+            const cleanSender = toSafeText((sender || "").trim()) || "Anonim";
+            const cleanNote = toSafeText(note.trim());
+            const time = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+
+            const lines = cleanNote
+                .split(/\r?\n/)
+                .map(line => line.trim())
+                .filter(Boolean)
+                .map(line => `▸ ${fancyText(line)}`)
+                .join("\n\n");
+
+            return [
+                `✨ ${fancyText("YENİ NOT")} ✨`,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                ``,
+                `👤 ${fancyText("Gönderen")}: ${fancyText(cleanSender)}`,
+                `🕒 ${fancyText("Saat")}: ${fancyText(time)}`,
+                ``,
+                `────────────────────`,
+                `📝 ${fancyText("Mesaj")}`,
+                ``,
+                lines,
+                ``,
+                `━━━━━━━━━━━━━━━━━━━━`
+            ].join("\n");
+        }
+
+        const form = document.getElementById("form");
+        const senderEl = document.getElementById("sender");
         const noteEl = document.getElementById("note");
         const countEl = document.getElementById("count");
-        const form = document.getElementById("form");
         const btn = document.getElementById("btn");
         const msg = document.getElementById("msg");
-
-        tagsEl.addEventListener("click", (e) => {
-            const tagBtn = e.target.closest(".tag");
-            if (!tagBtn) return;
-            tagsEl.querySelectorAll(".tag").forEach(b => b.classList.remove("active"));
-            tagBtn.classList.add("active");
-            selectedTag = tagBtn.dataset.tag;
-        });
 
         noteEl.addEventListener("input", () => {
             countEl.textContent = `${noteEl.value.length} / 3000`;
@@ -181,8 +220,8 @@
 
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
-            const text = noteEl.value.trim();
-            if (!text) return;
+            const note = noteEl.value.trim();
+            if (!note) return;
 
             if (!BOT_TOKEN || BOT_TOKEN.includes("BURAYA_") || !CHAT_ID || CHAT_ID.includes("BURAYA_")) {
                 msg.textContent = "Token veya Chat ID girilmemiş.";
@@ -195,13 +234,12 @@
             msg.textContent = "";
             msg.className = "";
 
-            const cleanText = typeof text.toWellFormed === "function" ? text.toWellFormed() : text;
-            const payload = `✦ ${selectedTag}\n\n${cleanText}`;
+            const payload = buildMessage(senderEl.value, note);
 
             try {
                 const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: { "Content-Type": "application/json; charset=utf-8" },
                     body: JSON.stringify({
                         chat_id: CHAT_ID,
                         text: payload
@@ -210,9 +248,9 @@
                 const data = await res.json().catch(() => null);
 
                 if (res.ok && data && data.ok) {
-                    msg.textContent = "Not iletildi.";
+                    msg.textContent = "Notun iletildi.";
                     msg.className = "ok";
-                    noteEl.value = "";
+                    form.reset();
                     countEl.textContent = "0 / 3000";
                 } else {
                     const reason = data?.description || `HTTP ${res.status}`;
@@ -220,7 +258,7 @@
                     msg.className = "err";
                 }
             } catch {
-                msg.textContent = "Bağlantı hatası.";
+                msg.textContent = "Bağlantı hatası oluştu.";
                 msg.className = "err";
             } finally {
                 btn.disabled = false;
