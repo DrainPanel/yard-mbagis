@@ -123,14 +123,14 @@
         statusDiv.className = "";
 
         const textMessage = `📩 Yeni Not Geldi!\n\n👤 Gönderen: ${sender}\n📝 Not:\n${note}`;
-        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+        const url = `https://api.telegram.org/bot${9241085346:AAHaDMQgjb3-NUwt0XZLzDJkHii9LSiXR2I}/sendMessage`;
 
         try {
             const response = await fetch(url, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    chat_id: CHAT_ID,
+                    chat_id: 8765957766,
                     text: textMessage
                 })
             });
