@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not İlet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        h2 {
+            color: #1c1e21;
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+        p.subtitle {
+            color: #65676b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            border: 1px solid #ccd0d5;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus, textarea:focus {
+            border-color: #2AABEE;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #2AABEE;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #229ED9;
+        }
+        button:disabled {
+            background: #a0d8f5;
+            cursor: not-allowed;
+        }
+        #status {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            min-height: 20px;
+        }
+        .success { color: #2e7d32; }
+        .error { color: #d32f2f; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Bana Not Bırak</h2>
+    <p class="subtitle">Mesajın anında bana iletilecektir.</p>
+    
+    <form id="noteForm">
+        <input type="text" id="sender" placeholder="Adın veya kullanıcı adın (isteğe bağlı)">
+        <textarea id="note" placeholder="Notunu buraya yaz..." required></textarea>
+        <button type="submit" id="sendBtn">Gönder</button>
+    </form>
+    
+    <div id="status"></div>
+</div>
+
+<script>
+    // --- BURAYI KENDİ BİLGİLERİNLE DEĞİŞTİR ---
+    const BOT_TOKEN = "9241085346:AAHaDMQgjb3-NUwt0XZLzDJkHii9LSiXR2I";
+    const CHAT_ID = "8765957766";
+    // -----------------------------------------
+
+    const form = document.getElementById("noteForm");
+    const statusDiv = document.getElementById("status");
+    const sendBtn = document.getElementById("sendBtn");
+
+    form.addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const sender = document.getElementById("sender").value.trim() || "İsimsiz";
+        const note = document.getElementById("note").value.trim();
+
+        if (!note) return;
+
+        sendBtn.disabled = true;
+        sendBtn.textContent = "Gönderiliyor...";
+        statusDiv.textContent = "";
+        statusDiv.className = "";
+
+        const textMessage = `📩 Yeni Not Geldi!\n\n👤 Gönderen: ${sender}\n📝 Not:\n${note}`;
+        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+        try {
+            const response = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: textMessage
+                })
+            });
+
+            if (response.ok) {
+                statusDiv.textContent = "✅ Notun başarıyla iletildi!";
+                statusDiv.className = "success";
+                form.reset();
+            } else {
+                statusDiv.textContent = "❌ Gönderilemedi. Token veya Chat ID hatalı olabilir.";
+                statusDiv.className = "error";
+            }
+        } catch (error) {
+            statusDiv.textContent = "❌ Bağlantı hatası oluştu.";
+            statusDiv.className = "error";
+        } finally {
+            sendBtn.disabled = false;
+            sendBtn.textContent = "Gönder";
+        }
+    });
+</script>
+
+</body>
+</html>
