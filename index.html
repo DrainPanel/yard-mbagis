@@ -3,155 +3,643 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Not İlet</title>
+    <title>PulseNote // Telegram Stüdyo</title>
     <style>
+        :root {
+            --bg: #070b14;
+            --panel: rgba(15, 23, 42, 0.78);
+            --panel-strong: rgba(20, 30, 54, 0.94);
+            --border: rgba(148, 163, 184, 0.16);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #22d3ee;
+            --accent-2: #3b82f6;
+            --glow: rgba(34, 211, 238, 0.25);
+            --ok: #34d399;
+            --err: #fb7185;
+        }
+
+        body[data-theme="violet"] {
+            --accent: #c084fc;
+            --accent-2: #7c3aed;
+            --glow: rgba(192, 132, 252, 0.25);
+        }
+
+        body[data-theme="emerald"] {
+            --accent: #34d399;
+            --accent-2: #059669;
+            --glow: rgba(52, 211, 153, 0.25);
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
+
         body {
-            background: #f0f2f5;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            background:
+                radial-gradient(circle at 12% 15%, var(--glow), transparent 40%),
+                radial-gradient(circle at 88% 82%, rgba(59, 130, 246, 0.16), transparent 45%),
+                var(--bg);
+            color: var(--text);
             min-height: 100vh;
-            padding: 16px;
+            display: flex;
         }
-        .card {
-            background: #ffffff;
-            width: 100%;
-            max-width: 420px;
-            padding: 28px;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+        /* Sidebar */
+        .sidebar {
+            width: 268px;
+            background: var(--panel);
+            backdrop-filter: blur(18px);
+            border-right: 1px solid var(--border);
+            padding: 22px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            z-index: 30;
+            transition: transform 0.25s ease;
         }
-        h2 {
-            color: #1c1e21;
-            font-size: 22px;
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 8px;
+        }
+
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            color: #061018;
+            box-shadow: 0 0 24px var(--glow);
+        }
+
+        .brand h1 {
+            font-size: 16px;
+            letter-spacing: 0.3px;
+        }
+
+        .brand span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .nav-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+            padding: 0 10px;
             margin-bottom: 6px;
         }
-        p.subtitle {
-            color: #65676b;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-        input, textarea {
+
+        .nav-btn {
             width: 100%;
-            padding: 12px 14px;
-            margin-bottom: 14px;
-            border: 1px solid #ccd0d5;
-            border-radius: 10px;
-            font-size: 15px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        input:focus, textarea:focus {
-            border-color: #2AABEE;
-        }
-        textarea {
-            resize: vertical;
-            min-height: 130px;
-        }
-        button {
-            width: 100%;
-            padding: 13px;
-            background: #2AABEE;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        button:hover {
-            background: #229ED9;
-        }
-        button:disabled {
-            background: #a0d8f5;
-            cursor: not-allowed;
-        }
-        #status {
-            margin-top: 14px;
-            text-align: center;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--muted);
+            padding: 11px 12px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             font-size: 14px;
             font-weight: 500;
-            min-height: 20px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            text-align: left;
+            margin-bottom: 4px;
         }
-        .success { color: #2e7d32; }
-        .error { color: #d32f2f; }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(90deg, rgba(34, 211, 238, 0.14), transparent);
+            border-color: rgba(34, 211, 238, 0.35);
+            color: var(--text);
+        }
+
+        .pill {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--accent);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .theme-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+        }
+
+        /* Main Area */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 68px;
+            padding: 0 28px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(7, 11, 20, 0.65);
+            backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: var(--panel-strong);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ok);
+            box-shadow: 0 0 10px var(--ok);
+        }
+
+        .content {
+            padding: 28px;
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.25fr 0.95fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--panel);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .card p.desc {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            background: rgba(2, 6, 23, 0.72);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--glow);
+        }
+
+        textarea {
+            min-height: 155px;
+            resize: vertical;
+        }
+
+        .row-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.14s ease, opacity 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #051018;
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .meta-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: -8px;
+            margin-bottom: 14px;
+        }
+
+        /* Telegram Preview */
+        .tg-phone {
+            background: #0e1621;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .tg-header {
+            background: #17212b;
+            padding: 12px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .tg-body {
+            padding: 16px;
+            background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 0);
+            background-size: 18px 18px;
+            min-height: 250px;
+        }
+
+        .tg-bubble {
+            background: #182533;
+            border: 1px solid rgba(34, 211, 238, 0.22);
+            border-radius: 14px 14px 14px 4px;
+            padding: 14px;
+            font-size: 14px;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .style-card {
+            background: rgba(2, 6, 23, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.15s;
+        }
+
+        .style-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .style-card.selected {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--glow);
+        }
+
+        .list-item {
+            background: rgba(2, 6, 23, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .list-item small {
+            color: var(--muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        #feedback {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .ok { color: var(--ok); }
+        .err { color: var(--err); }
+
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .menu-toggle { display: inline-flex; }
+            .sidebar {
+                position: fixed;
+                left: 0;
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+        }
     </style>
 </head>
-<body>
+<body data-theme="cyan">
 
-<div class="card">
-    <h2>Bana Not Bırak</h2>
-    <p class="subtitle">Mesajın anında bana iletilecektir.</p>
-    
-    <form id="noteForm">
-        <input type="text" id="sender" placeholder="Adın veya kullanıcı adın (isteğe bağlı)">
-        <textarea id="note" placeholder="Notunu buraya yaz..." required></textarea>
-        <button type="submit" id="sendBtn">Gönder</button>
-    </form>
-    
-    <div id="status"></div>
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-badge">PN</div>
+        <div>
+            <h1>PulseNote</h1>
+            <span>Telegram Stüdyo</span>
+        </div>
+    </div>
+
+    <div>
+        <div class="nav-label">Menü</div>
+        <button class="nav-btn active" data-view="compose">✍️ Not Gönder</button>
+        <button class="nav-btn" data-view="styles">✨ Yazı Stilleri</button>
+        <button class="nav-btn" data-view="drafts">📁 Taslaklar <span class="pill" id="draftCount">0</span></button>
+        <button class="nav-btn" data-view="history">🕒 Geçmiş <span class="pill" id="historyCount">0</span></button>
+        <button class="nav-btn" data-view="settings">⚙️ Bot Ayarları</button>
+    </div>
+
+    <div class="sidebar-footer">
+        <div>Tema Rengi</div>
+        <div class="theme-dots">
+            <button class="dot" style="background:#22d3ee" data-theme="cyan" title="Camgöbeği"></button>
+            <button class="dot" style="background:#c084fc" data-theme="violet" title="Mor"></button>
+            <button class="dot" style="background:#34d399" data-theme="emerald" title="Zümrüt"></button>
+        </div>
+    </div>
+</aside>
+
+<div class="main">
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <strong id="pageTitle">Not Gönder</strong>
+        </div>
+        <div class="status-chip">
+            <span class="status-dot" id="configDot"></span>
+            <span id="configText">Hazır</span>
+        </div>
+    </header>
+
+    <div class="content">
+        <!-- NOT GÖNDER -->
+        <section class="view active" id="view-compose">
+            <div class="grid-2">
+                <div class="card">
+                    <h2>Yeni Not Oluştur</h2>
+                    <p class="desc">Notun seçtiğin havalı font stiliyle Telegram botuna iletilir.</p>
+
+                    <form id="noteForm" novalidate>
+                        <div class="field">
+                            <label for="sender">Gönderen (isteğe bağlı)</label>
+                            <input type="text" id="sender" placeholder="Örn: Berat / Anonim" maxlength="60">
+                        </div>
+
+                        <div class="field">
+                            <label for="styleSelect">Telegram Yazı Stili</label>
+                            <select id="styleSelect">
+                                <option value="boldSans">𝗕𝗼𝗹𝗱 𝗦𝗮𝗻𝘀 (Modern Kalın)</option>
+                                <option value="italicSerif">𝘐𝘵𝘢𝘭𝘪𝘤 𝘚𝘦𝘳𝘪𝘧 (Sinematik)</option>
+                                <option value="mono">𝙼𝚘𝚗𝚘𝚜𝚙𝚊𝚌𝚎 (Terminal / Kod)</option>
+                                <option value="fraktur">𝔉𝔯𝔞𝔨𝔱𝔲𝔯 (Gotik)</option>
+                                <option value="boxed">╔═ Çerçeveli Kart ═╗</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="note">Not İçeriği</label>
+                            <textarea id="note" placeholder="Aklındakini buraya yaz..." maxlength="3200"></textarea>
+                        </div>
+
+                        <div class="meta-bar">
+                            <span id="charCount">0 / 3200 karakter</span>
+                            <span id="cooldownText">Bekleme yok</span>
+                        </div>
+
+                        <div class="row-actions">
+                            <button type="submit" class="btn btn-primary" id="sendBtn">🚀 Telegram'a Gönder</button>
+                            <button type="button" class="btn btn-ghost" id="saveDraftBtn">Taslak Kaydet</button>
+                            <button type="button" class="btn btn-ghost" id="copyPreviewBtn">Kopyala</button>
+                        </div>
+                    </form>
+
+                    <div id="feedback"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Canlı Telegram Önizleme</h2>
+                    <p class="desc">Botun sohbete bırakacağı görünüm.</p>
+
+                    <div class="tg-phone">
+                        <div class="tg-header">
+                            <span>🤖 PulseNote Bot</span>
+                            <span style="color:var(--accent); font-size:11px;">ONLINE</span>
+                        </div>
+                        <div class="tg-body">
+                            <div class="tg-bubble" id="previewBox"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- YAZI STİLLERİ -->
+        <section class="view" id="view-styles">
+            <div class="card">
+                <h2>Havalı Yazı Stilleri</h2>
+                <p class="desc">Bir stile tıklayarak doğrudan not formuna uygula.</p>
+                <div class="style-grid" id="styleCards"></div>
+            </div>
+        </section>
+
+        <!-- TASLAKLAR -->
+        <section class="view" id="view-drafts">
+            <div class="card">
+                <h2>Kaydedilen Taslaklar</h2>
+                <p class="desc">Tarayıcıda saklanan taslak notların.</p>
+                <div id="draftList"></div>
+            </div>
+        </section>
+
+        <!-- GEÇMİŞ -->
+        <section class="view" id="view-history">
+            <div class="card">
+                <h2>Gönderim Geçmişi</h2>
+                <p class="desc">Son başarılı gönderimler (yerel kayıt).</p>
+                <div id="historyList"></div>
+            </div>
+        </section>
+
+        <!-- AYARLAR -->
+        <section class="view" id="view-settings">
+            <div class="card">
+                <h2>Bot & Sohbet Ayarları</h2>
+                <p class="desc">Kendi token ve chat ID bilgilerini gir (tarayıcıda saklanır; herkese açık sitede Worker kullan).</p>
+
+                <div class="field">
+                    <label for="tokenInput">Bot Token</label>
+                    <input type="password" id="tokenInput" placeholder="123456:ABC-DEF...">
+                </div>
+                <div class="field">
+                    <label for="chatIdInput">Chat ID</label>
+                    <input type="text" id="chatIdInput" placeholder="Örn: 987654321 veya -100...">
+                </div>
+                <div class="row-actions">
+                    <button type="button" class="btn btn-primary" id="saveSettingsBtn">Ayarları Kaydet</button>
+                    <button type="button" class="btn btn-ghost" id="testBotBtn">Bağlantıyı Test Et</button>
+                </div>
+                <div id="settingsFeedback" style="margin-top:12px; font-size:13px;"></div>
+            </div>
+        </section>
+    </div>
 </div>
 
 <script>
-    // --- BURAYI KENDİ BİLGİLERİNLE DEĞİŞTİR ---
-    const BOT_TOKEN = "9241085346:AAHaDMQgjb3-NUwt0XZLzDJkHii9LSiXR2I";
-    const CHAT_ID = "8765957766";
-    // -----------------------------------------
+    // İstersen varsayılan değerleri buraya da yazabilirsin:
+    const DEFAULT_TOKEN = "9125480247:AAHziChP8F4-NXN3_7MqD2fk4fHtV1CeyG8";
+    const DEFAULT_CHAT_ID = "8765957766";
 
-    const form = document.getElementById("noteForm");
-    const statusDiv = document.getElementById("status");
-    const sendBtn = document.getElementById("sendBtn");
+    const STORAGE_KEYS = {
+        token: "pulsenote_token",
+        chatId: "pulsenote_chat_id",
+        drafts: "pulsenote_drafts",
+        history: "pulsenote_history",
+        theme: "pulsenote_theme",
+        cooldown: "pulsenote_cooldown_until"
+    };
 
-    form.addEventListener("submit", async function(e) {
-        e.preventDefault();
+    const STYLE_META = {
+        boldSans: { name: "Bold Sans", sample: "𝗕𝘂 𝗯𝗶𝗿 𝗺𝗼𝗱𝗲𝗿𝗻 𝗻𝗼𝘁" },
+        italicSerif: { name: "Italic Serif", sample: "𝘐𝘵𝘢𝘭𝘪𝘬 𝘣𝘪𝘳 𝘮𝘦𝘴𝘢𝘫" },
+        mono: { name: "Monospace", sample: "𝙼𝚘𝚗𝚘𝚜𝚙𝚊𝚌𝚎 𝚌ı𝚔𝚝ı" },
+        fraktur: { name: "Fraktur", sample: "𝔉𝔯𝔞𝔨𝔱𝔲𝔯 𝗦𝘁𝗶𝗹" },
+        boxed: { name: "Çerçeveli Kart", sample: "╔═ 𝗡𝗼𝘁 ═╗" }
+    };
 
-        const sender = document.getElementById("sender").value.trim() || "İsimsiz";
-        const note = document.getElementById("note").value.trim();
+    const MAPS = {
+        boldSans: buildMap("𝗔", "𝗮", "𝟬"),
+        italicSerif: buildMap("𝐴", "𝑎", "0"),
+        mono: buildMap("𝙰", "𝚊", "𝟶"),
+        fraktur: buildMap("𝔄", "𝔞", "0")
+    };
 
-        if (!note) return;
-
-        sendBtn.disabled = true;
-        sendBtn.textContent = "Gönderiliyor...";
-        statusDiv.textContent = "";
-        statusDiv.className = "";
-
-        const textMessage = `📩 Yeni Not Geldi!\n\n👤 Gönderen: ${sender}\n📝 Not:\n${note}`;
-        const url = `https://api.telegram.org/bot${9241085346:AAHaDMQgjb3-NUwt0XZLzDJkHii9LSiXR2I}/sendMessage`;
-
-        try {
-            const response = await fetch(url, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    chat_id: 8765957766,
-                    text: textMessage
-                })
-            });
-
-            if (response.ok) {
-                statusDiv.textContent = "✅ Notun başarıyla iletildi!";
-                statusDiv.className = "success";
-                form.reset();
-            } else {
-                statusDiv.textContent = "❌ Gönderilemedi. Token veya Chat ID hatalı olabilir.";
-                statusDiv.className = "error";
-            }
-        } catch (error) {
-            statusDiv.textContent = "❌ Bağlantı hatası oluştu.";
-            statusDiv.className = "error";
-        } finally {
-            sendBtn.disabled = false;
-            sendBtn.textContent = "Gönder";
+    function buildMap(upperStart, lowerStart, digitStart) {
+        const map = {};
+        const uBase = upperStart.codePointAt(0);
+        const lBase = lowerStart.codePointAt(0);
+        const dBase = digitStart.codePointAt(0);
+        for (let i = 0; i < 26; i++) {
+            map[String.fromCharCode(65 + i)] = String.fromCodePoint(uBase + i);
+            map[String.fromCharCode(97 + i)] = String.fromCodePoint(lBase + i);
         }
-    });
-</script>
-
-</body>
-</html>
+        if (digitStart !== "0"
